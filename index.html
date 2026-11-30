@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>任锦雯 · AI 产品实习生作品集</title>
+  <meta
+    name="description"
+    content="任锦雯个人作品集：AI 产品实习生，聚焦 AI 能力边界定义、可信护栏评测与真实业务落地。包含职诊室、三棵树 AI 周报助手、高校生成式 AI 用户洞察等实战案例。"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Subtle Ambient Margin Butterflies Across Page -->
+  <canvas class="ambient-butterfly-canvas" id="ambientButterflyCanvas" aria-hidden="true"></canvas>
+
+  <!-- Minimal Museum Editorial Top Bar -->
+  <header class="site-header">
+    <nav class="nav-bar" aria-label="主导航">
+      <a class="brand" href="#about">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span><span id="brandInitials">RJW</span> · PORTFOLIO</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a class="nav-link active" href="#about">关于我</a></li>
+        <li><a class="nav-link" href="#projects">AI 项目</a></li>
+        <li><a class="nav-link" href="#internship">实习经历</a></li>
+        <li><a class="nav-link" href="#education">教育背景</a></li>
+        <li><a class="nav-link" href="#skills">技能档案</a></li>
+        <li><a class="nav-link" href="#contact">联系我</a></li>
+      </ul>
+
+      <a
+        class="nav-action"
+        id="navResumeBtn"
+        href="./assets/resume.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>简历.PDF</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero / Blue Morpho Living Gallery Stage -->
+    <section class="hero" id="about">
+      <div class="hero-watermark" aria-hidden="true">portfolio</div>
+      <canvas class="hero-butterfly-canvas" id="heroButterflyCanvas" aria-hidden="true"></canvas>
+
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-editorial-eyebrow">
+              <span id="heroBadge">HELLO / 你好 · 正在寻找 AI 产品实习</span>
+            </div>
+
+            <h1 class="hero-title">
+              <span class="hi">Hi,</span>
+              <span id="heroName">我是任锦雯</span>
+            </h1>
+
+            <p class="hero-role" id="heroRole">AI Product Intern / AI 产品实习生</p>
+
+            <div class="hero-file-bar">
+              <code>MY SITUATION</code>
+              <span id="heroAvailability">可实习 6 个月 · 立即到岗</span>
+            </div>
+
+            <p class="hero-summary" id="heroSummary"></p>
+
+            <div class="hero-tags" id="heroTags"></div>
+
+            <div class="hero-cta">
+              <a
+                class="btn btn-primary"
+                id="heroDownloadResumeBtn"
+                href="./assets/resume.pdf"
+                download="山东大学-任锦雯-AI产品实习生.pdf"
+              >
+                下载简历
+              </a>
+              <button type="button" class="btn btn-secondary" id="heroCopyEmailBtn">
+                联系我 · 复制邮箱
+              </button>
+            </div>
+          </div>
+
+          <!-- Hero Right: Enlarged Cutout Portrait -->
+          <div class="hero-portrait-stage">
+            <div class="portrait-figure">
+              <img
+                class="portrait-img"
+                id="heroPortraitImg"
+                src="./assets/portrait.png"
+                alt="任锦雯个人形象照"
+              />
+              <div class="portrait-now-badge">
+                <div class="portrait-now-eyebrow" id="nowEyebrow">NOW</div>
+                <div class="portrait-now-title" id="nowTitle">AI × 可信产品落地</div>
+                <div class="portrait-now-desc" id="nowDesc">正在寻找 AI 产品实习</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align: center;">
+          <a class="scroll-cue" href="#projects">
+            <span>继续下滑，翻开我的档案 ↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 01: AI Projects with 3D Interactive Folders + Interactive Product Demos -->
+    <section class="section alt-bg" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-eyebrow">01 / AI PRODUCT PRACTICE</div>
+          <h2 class="section-title">把 AI 想法做成可信落地的产品</h2>
+          <p class="section-desc">
+            从真实业务痛点出发，定义人机协作边界、构建可复现评测护栏，推动产品真正上线并被团队采用。
+          </p>
+        </div>
+
+        <!-- 3D Interactive Folder Rack -->
+        <div class="folder-shelf-wrap reveal">
+          <div class="folder-shelf-bar">
+            <div class="folder-shelf-hint">
+              <strong>项目档案柜</strong>
+              <span>悬停掀开文件夹预览核心指标，点击直接打开产品网页</span>
+            </div>
+            <span class="folder-shelf-tip">( HOVER TO PEEK · CLICK TO OPEN )</span>
+          </div>
+          <div class="folder-grid" id="folderGrid"></div>
+        </div>
+
+        <!-- Detailed Project Cards with Live Interactive Mini-Demos -->
+        <div class="project-list" id="projectList"></div>
+      </div>
+    </section>
+
+    <!-- Section 02: Internship -->
+    <section class="section" id="internship">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-eyebrow">02 / THE PRACTITIONER</div>
+          <h2 class="section-title">在真实业务现场拿结果</h2>
+          <p class="section-desc">
+            理解商业与渠道一线的真实摩擦，才能做出真正解决问题的 AI 工具与标准化流程。
+          </p>
+        </div>
+
+        <div id="internshipContainer" class="reveal"></div>
+      </div>
+    </section>
+
+    <!-- Section 03: Education & Honors -->
+    <section class="section alt-bg" id="education">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-eyebrow">03 / LEARNING PATH</div>
+          <h2 class="section-title">我的学习坐标</h2>
+          <p class="section-desc">
+            经管商业底色 + 统计学与编程方法论，兼顾专业成绩、国家级竞赛与组织落地经验。
+          </p>
+        </div>
+
+        <div class="edu-frame reveal">
+          <div class="edu-grid" id="eduGrid"></div>
+        </div>
+
+        <div class="honors-grid reveal" id="honorsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Section 04: A Closer Look Butterfly Specimen Inspector -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-eyebrow">04 / SKILLS &amp; PROFILE</div>
+          <h2 class="section-title">技能与个人档案</h2>
+          <p class="section-desc">
+            A Living Collection — 六枚能力标本，点击任意蝴蝶即可在右侧展开详情。
+          </p>
+        </div>
+
+        <div class="closer-look-stage reveal" id="skillsCloserStage">
+          <div class="specimen-tray" id="specimenTray"></div>
+          <div class="closer-detail-card" id="closerDetailCard"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05: Contact -->
+    <section class="section alt-bg" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="section-eyebrow">05 / GET IN TOUCH</div>
+          <h2 class="section-title" style="margin-bottom: 12px;">期待和你聊聊 AI 产品</h2>
+          <p class="section-desc" style="max-width: 560px; margin: 0 auto;">
+            目前正在寻找 <strong>AI 产品实习生</strong> 机会，可稳定实习 6 个月、立即到岗。如果你对「职诊室」或「AI 周报助手」的评测与落地细节感兴趣，欢迎随时来信。
+          </p>
+
+          <div class="contact-email-box">
+            <span class="contact-email" id="contactEmail">18873157358@163.com</span>
+            <button type="button" class="btn btn-primary btn-pill" id="contactCopyBtn" style="padding: 9px 18px; font-size: 0.85rem;">
+              复制邮箱
+            </button>
+            <a class="btn btn-secondary btn-pill" id="contactMailtoBtn" href="mailto:18873157358@163.com" style="padding: 9px 18px; font-size: 0.85rem;">
+              发送邮件 ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>LIVING PORTFOLIO · REN JINWEN</span>
+      <span>AI PRODUCT INTERN · SHANDONG UNIVERSITY</span>
+      <a class="footer-top-link" href="#about">回到顶部 ↑</a>
+    </div>
+  </footer>
+
+  <!-- Case Study Modal -->
+  <div class="modal-backdrop" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-top">
+        <div>
+          <div class="section-eyebrow" id="modalEyebrow" style="margin-bottom: 4px;"></div>
+          <h3 id="modalTitle" style="margin: 0; font-size: 1.4rem; font-weight: 700;"></h3>
+          <div id="modalMeta" style="font-size: 0.84rem; color: var(--ink-3); margin-top: 4px;"></div>
+        </div>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="关闭弹窗">×</button>
+      </div>
+
+      <div class="modal-flow" id="modalFlow"></div>
+      <div class="modal-blocks" id="modalBlocks"></div>
+
+      <div class="modal-foot">
+        <div id="modalSwitchBtns" style="display: flex; gap: 8px; flex-wrap: wrap;"></div>
+        <button type="button" class="btn btn-primary btn-pill" id="modalDoneBtn" style="padding: 9px 18px; font-size: 0.84rem;">
+          返回作品集
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./butterflies.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
