@@ -14,7 +14,7 @@ window.PORTFOLIO_DATA = {
     tags: ["AI 产品设计", "护栏与评测", "渠道运营", "数据分析", "用户洞察"],
     availability: "可实习 6 个月 · 立即到岗",
     email: "18873157358@163.com",
-    resumePdf: "./assets/resume.pdf",
+    resumePdf: "./assets/resume.pdf?v=20261202",
     resumeDownloadName: "山东大学-任锦雯-AI产品实习生.pdf",
     portraitSrc: "./assets/portrait.png",
     nowCard: {
