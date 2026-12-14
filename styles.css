@@ -1280,7 +1280,7 @@ button {
   font-size: 0.88rem;
   color: var(--ink-2);
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   gap: 8px;
 }
 
@@ -1291,7 +1291,7 @@ button {
   border-radius: 50%;
   background: var(--lavender);
   flex-shrink: 0;
-  transform: translateY(-2px);
+  margin-top: 9px;
 }
 
 .project-card[data-theme="mint"] .project-highlights li::before { background: var(--mint); }
@@ -1299,6 +1299,13 @@ button {
 
 .project-highlights strong {
   color: var(--ink-1);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.project-highlights span {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .project-actions {

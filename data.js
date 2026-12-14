@@ -124,7 +124,7 @@ window.PORTFOLIO_DATA = {
         { step: "04", title: "人工终审与回退", desc: "导出前改稿闭环 + 模型异常回退模板" }
       ],
       caseStudyLabels: {
-        block3: "03 幻觉抑制与兜底策略",
+        block3: "03 减少幻觉风险与兜底策略",
         block5: "05 业务价值与实际采纳"
       },
       caseStudy: {
@@ -350,7 +350,7 @@ window.PORTFOLIO_DATA = {
       {
         id: "boundary",
         tab: "AI 边界与兜底设计",
-        jdLine: "需具备定义大模型应用边界、抑制幻觉与设计异常兜底的能力",
+        jdLine: "需具备定义大模型应用边界、减少幻觉风险与设计异常兜底的能力",
         quote:
           "「通过在 Prompt 增加来源与口径约束、分段语义绑定护栏及异常回退策略，20 个报告期实验正确覆盖率由 57.1% 提升至 85.7%，输出数字一致率 100%（672/672）。」",
         verdict: "强证据",

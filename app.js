@@ -180,7 +180,7 @@
           <span class="verdict-pill ${esc(cur.verdictTone)}">判定：${esc(cur.verdict)}</span>
           <span style="font-size: 0.72rem; color: var(--ink-3);">支持人工复核与纠错</span>
         </div>
-        <p class="evidence-plan"><strong>STEP 4 · 补强项目计划：</strong>${esc(cur.plan)}</p>
+        <p class="evidence-plan"><strong>STEP 3 · 补强项目计划：</strong>${esc(cur.plan)}</p>
       </div>
     `;
   }
@@ -367,7 +367,10 @@
 
               <ul class="project-highlights">
                 ${proj.highlights
-                  .map((h) => `<li><strong>${esc(h.label)}：</strong>${esc(h.value)}</li>`)
+                  .map(
+                    (h) =>
+                      `<li><strong>${esc(h.label)}：</strong><span>${esc(h.value)}</span></li>`
+                  )
                   .join("")}
               </ul>
 
