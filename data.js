@@ -91,7 +91,9 @@ window.PORTFOLIO_DATA = {
         trustAndLaunch:
           "设计服务或模型异常自动回退本地规则、漏答自动补问重试等降级兜底策略，完善隐私授权、额度管控、结果局限提示及人工复核/纠错入口；结合评测弱项与真实使用反馈完成多轮报告结构迭代优化。"
       },
-      demoUrl: "https://zhizhenshi.dpdns.org:8443/"
+      demoUrl: "https://zhizhenshi.dpdns.org:8443/",
+      prdUrl: "https://my.feishu.cn/wiki/QYkKw2AfMiB5eyklXMWcuJcanne",
+      prdLabel: "查看 v1.1.0 迭代 PRD"
     },
     {
       id: "genai-campus-insight",

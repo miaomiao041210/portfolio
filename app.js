@@ -77,27 +77,25 @@
     $("#contactMailtoBtn").href = `mailto:${encodeURIComponent(p.email)}`;
   }
 
-  /* ===== 2. Render 3D Interactive Folders ===== */
+  /* ===== 2. Render Minimalist Museum 3D Folios ===== */
   function renderFolders() {
     const grid = $("#folderGrid");
     grid.innerHTML = DATA.projects
       .map((proj) => {
-        const [slip1, slip2] = proj.previewSlips;
+        const [slip1] = proj.previewSlips;
         const innerHtml = `
           <div class="folder-back">
             <div class="folder-tab">FILE ${esc(proj.index)}</div>
           </div>
 
           <div class="folder-papers" aria-hidden="true">
-            <div class="folder-paper paper-back">
-              <span class="paper-tag">${esc(slip2.tag)}</span>
-              <div class="paper-title">${esc(slip2.title)}</div>
-              <div class="paper-sub">${esc(slip2.sub)}</div>
-            </div>
+            <div class="folder-paper paper-back"></div>
             <div class="folder-paper paper-front">
-              <span class="paper-tag">${esc(slip1.tag)}</span>
-              <div class="paper-title">${esc(slip1.title)}</div>
-              <div class="paper-sub">${esc(slip1.sub)}</div>
+              <div class="paper-peek-content">
+                <span class="paper-tag">${esc(slip1.tag)}</span>
+                <div class="paper-title">${esc(slip1.title)}</div>
+                <div class="paper-sub">${esc(slip1.sub)}</div>
+              </div>
             </div>
           </div>
 
@@ -106,9 +104,15 @@
               <span class="folder-badge">${esc(proj.folderCategory)}</span>
               <span class="folder-period">${esc(proj.period)}</span>
             </div>
-            <h3 class="folder-title">${esc(proj.title)}</h3>
+            <div class="folder-main">
+              <h3 class="folder-title">${esc(proj.title)}</h3>
+              <div class="folder-kpi-line">
+                <span class="folder-kpi-num">${esc(proj.heroMetric)}</span>
+                <span class="folder-kpi-lbl">${esc(proj.heroMetricLabel)}</span>
+              </div>
+            </div>
             <div class="folder-foot">
-              <span class="folder-foot-metric">${esc(proj.heroMetric)} · ${esc(proj.heroMetricLabel)}</span>
+              <span class="folder-foot-role">${esc(proj.role)}</span>
               <span class="folder-open-pill">${esc(proj.folderActionLabel)} <span aria-hidden="true">↗</span></span>
             </div>
           </div>
@@ -334,11 +338,20 @@
         else if (proj.id === "weekly-report-ai") visualHtml = buildWeeklyReportVisual();
         else visualHtml = buildCampusInsightVisual();
 
+        const prdBtnHtml = proj.prdUrl
+          ? `
+            <a class="btn btn-secondary btn-pill" href="${esc(proj.prdUrl)}" target="_blank" rel="noopener noreferrer">
+              ${esc(proj.prdLabel || "查看迭代 PRD")} ↗
+            </a>
+          `
+          : "";
+
         const actionsHtml = proj.demoUrl
           ? `
             <a class="btn btn-primary btn-pill" href="${esc(proj.demoUrl)}" target="_blank" rel="noopener noreferrer">
               打开产品网页 ↗
             </a>
+            ${prdBtnHtml}
             <button type="button" class="btn btn-secondary btn-pill" data-open-case="${esc(proj.id)}">
               展开完整产品复盘
             </button>
@@ -347,6 +360,7 @@
             <button type="button" class="btn btn-primary btn-pill" data-open-case="${esc(proj.id)}">
               展开完整产品复盘 ↗
             </button>
+            ${prdBtnHtml}
           `;
 
         return `
@@ -749,19 +763,34 @@
       </div>
     `;
 
-    $("#modalSwitchBtns").innerHTML = allCases
-      .map(
-        (p, idx) => `
-        <button
-          type="button"
-          class="demo-tab ${p.id === proj.id ? "active" : ""}"
-          data-open-case="${esc(p.id)}"
+    const modalPrdBtn = proj.prdUrl
+      ? `
+        <a
+          class="btn btn-secondary btn-pill"
+          href="${esc(proj.prdUrl)}"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="padding: 8px 16px; font-size: 0.82rem;"
         >
-          0${idx + 1} ${esc(p.shortName)}
-        </button>
+          阅读 v1.1.0 迭代 PRD ↗
+        </a>
       `
-      )
-      .join("");
+      : "";
+
+    $("#modalSwitchBtns").innerHTML =
+      allCases
+        .map(
+          (p, idx) => `
+          <button
+            type="button"
+            class="demo-tab ${p.id === proj.id ? "active" : ""}"
+            data-open-case="${esc(p.id)}"
+          >
+            0${idx + 1} ${esc(p.shortName)}
+          </button>
+        `
+        )
+        .join("") + modalPrdBtn;
 
     const modal = $("#caseModal");
     modal.classList.add("open");

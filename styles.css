@@ -546,14 +546,14 @@ button {
   color: var(--ink-2);
 }
 
-/* ===== Section 01: Specimen 3D Folder Cabinet & AI Projects ===== */
+/* ===== Section 01: Minimalist Gallery 3D Folios ===== */
 .folder-shelf-wrap {
-  background: var(--surface-strong);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 32px 28px 30px;
-  box-shadow: var(--shadow-sm);
-  margin-bottom: 32px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  margin-bottom: 34px;
 }
 
 .folder-shelf-bar {
@@ -562,8 +562,8 @@ button {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 34px;
-  padding-bottom: 14px;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -572,7 +572,7 @@ button {
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   color: var(--ink-2);
 }
 
@@ -582,16 +582,15 @@ button {
 
 .folder-shelf-tip {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
+  font-size: 0.71rem;
+  letter-spacing: 0.1em;
   color: var(--ink-3);
 }
 
 .folder-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 440px));
-  justify-content: center;
-  gap: 36px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
   padding-top: 22px;
 }
 
@@ -599,8 +598,8 @@ button {
   display: block;
   width: 100%;
   position: relative;
-  height: 244px;
-  perspective: 1100px;
+  height: 242px;
+  perspective: 1200px;
   cursor: pointer;
   border: 0;
   background: transparent;
@@ -609,38 +608,40 @@ button {
   outline: none;
 }
 
+/* Crisp Architectural Pearl-Slate Back Plate + Tab */
 .folder-back {
   position: absolute;
-  inset: 20px 0 0 0;
+  inset: 18px 0 0 0;
   border-radius: 14px 16px 16px 16px;
-  background: #d3e3f6;
-  border: 1px solid rgba(53, 109, 181, 0.22);
-  box-shadow: 0 12px 28px rgba(31, 41, 51, 0.07);
-  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  background: #edf1f6;
+  border: 1px solid rgba(31, 41, 51, 0.11);
+  box-shadow: 0 8px 24px rgba(24, 34, 48, 0.045);
+  transition: transform 0.42s var(--ease), box-shadow 0.42s var(--ease), border-color 0.42s var(--ease);
 }
 
 .folder-tab {
   position: absolute;
-  top: -20px;
+  top: -21px;
   left: 0;
-  height: 26px;
+  height: 24px;
   padding: 0 14px;
-  border-radius: 10px 10px 0 0;
-  background: inherit;
-  border: 1px solid rgba(53, 109, 181, 0.2);
+  border-radius: 9px 9px 0 0;
+  background: #edf1f6;
+  border: 1px solid rgba(31, 41, 51, 0.11);
   border-bottom: 0;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 700;
-  color: #25528d;
+  letter-spacing: 0.1em;
+  color: var(--lavender);
 }
 
+/* Crisp Stacked Gallery Paper Sheets (zero clipped text at rest!) */
 .folder-papers {
   position: absolute;
-  inset: 28px 14px 14px 14px;
+  inset: 26px 18px 18px 18px;
   pointer-events: none;
 }
 
@@ -648,71 +649,80 @@ button {
   position: absolute;
   left: 0;
   right: 0;
-  min-height: 122px;
+  height: 118px;
   border-radius: 10px;
   background: #ffffff;
-  border: 1px solid var(--border);
-  box-shadow: 0 8px 20px rgba(31, 41, 51, 0.08);
-  padding: 11px 13px;
-  transition: transform 0.48s var(--ease);
+  border: 1px solid rgba(31, 41, 51, 0.09);
+  box-shadow: 0 6px 16px rgba(24, 34, 48, 0.055);
+  padding: 13px 16px;
+  transition: transform 0.48s var(--ease), box-shadow 0.48s var(--ease);
 }
 
 .folder-paper.paper-back {
-  top: 4px;
-  transform: translateY(4px) rotate(-1.5deg) scale(0.95);
-  background: #fafbfd;
+  top: 2px;
+  transform: translateY(4px) scale(0.96);
+  background: #f9fafc;
 }
 
 .folder-paper.paper-front {
-  top: 14px;
-  transform: translateY(8px) rotate(1deg) scale(0.98);
+  top: 10px;
+  transform: translateY(6px) scale(0.985);
+}
+
+.paper-peek-content {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.34s var(--ease), transform 0.38s var(--ease);
 }
 
 .paper-tag {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.64rem;
   font-weight: 700;
+  letter-spacing: 0.06em;
   color: var(--lavender);
   background: var(--lavender-soft);
   padding: 2px 7px;
   border-radius: 4px;
-  margin-bottom: 4px;
+  margin-bottom: 5px;
 }
 
 .paper-title {
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 700;
   color: var(--ink-1);
-  line-height: 1.25;
+  line-height: 1.28;
 }
 
 .paper-sub {
-  font-size: 0.7rem;
-  line-height: 1.38;
+  font-size: 0.74rem;
+  line-height: 1.4;
   color: var(--ink-3);
   margin-top: 3px;
 }
 
+/* Pure Matte-White Gallery Front Cover with Hairline Accent */
 .folder-front {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 168px;
+  height: 186px;
   border-radius: 14px 14px 16px 16px;
-  background: linear-gradient(160deg, #f6f9fd 0%, #e4effb 100%);
-  border: 1px solid rgba(53, 109, 181, 0.24);
+  background: linear-gradient(180deg, #ffffff 0%, #fafbfd 100%);
+  border: 1px solid rgba(31, 41, 51, 0.11);
+  border-top: 2.5px solid var(--lavender);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 12px 26px rgba(31, 41, 51, 0.08);
-  padding: 18px;
+    0 12px 28px rgba(24, 34, 48, 0.06);
+  padding: 20px 24px 18px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   transform-origin: bottom center;
   transform: rotateX(0deg);
-  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
+  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), border-color 0.35s var(--ease);
   backface-visibility: hidden;
 }
 
@@ -724,117 +734,147 @@ button {
 }
 
 .folder-badge {
-  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
   font-weight: 600;
-  padding: 3px 9px;
+  letter-spacing: 0.04em;
+  padding: 3px 10px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.9);
-  color: #25528d;
+  background: var(--lavender-soft);
+  color: var(--lavender);
   white-space: nowrap;
 }
 
 .folder-period {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--ink-2);
+  font-size: 0.74rem;
+  color: var(--ink-3);
   white-space: nowrap;
+}
+
+.folder-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .folder-title {
   margin: 0;
-  font-size: 1.06rem;
+  font-size: 1.2rem;
   font-weight: 700;
   color: var(--ink-1);
-  line-height: 1.34;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.folder-kpi-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.folder-kpi-num {
+  font-family: var(--font-mono);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--lavender);
+}
+
+.folder-kpi-lbl {
+  font-size: 0.78rem;
+  color: var(--ink-3);
 }
 
 .folder-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: #25528d;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  font-size: 0.78rem;
+  color: var(--ink-2);
 }
 
-.folder-foot-metric {
+.folder-foot-role {
   min-width: 0;
-  line-height: 1.3;
+  color: var(--ink-3);
+  font-size: 0.78rem;
 }
 
 .folder-open-pill {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 5px 11px;
+  padding: 5px 12px;
   border-radius: var(--radius-pill);
   background: #ffffff;
-  border: 1px solid rgba(53, 109, 181, 0.22);
-  font-size: 0.73rem;
+  border: 1px solid var(--border-strong);
+  color: var(--ink-1);
+  font-size: 0.74rem;
   font-weight: 600;
   white-space: nowrap;
   flex-shrink: 0;
+  transition: background-color 0.22s var(--ease), border-color 0.22s var(--ease), color 0.22s var(--ease);
 }
 
-/* Swallowtail Sage Folder */
-.folder-3d[data-theme="mint"] .folder-back {
-  background: #d2e7de;
-  border-color: rgba(47, 118, 98, 0.22);
+.folder-3d:hover .folder-open-pill {
+  background: var(--ink-1);
+  border-color: var(--ink-1);
+  color: #ffffff;
 }
-.folder-3d[data-theme="mint"] .folder-tab {
-  color: #225c4c;
-  border-color: rgba(47, 118, 98, 0.2);
-}
-.folder-3d[data-theme="mint"] .folder-front {
-  background: linear-gradient(160deg, #f5faf8 0%, #e1f0ea 100%);
-  border-color: rgba(47, 118, 98, 0.24);
-}
-.folder-3d[data-theme="mint"] .folder-badge,
-.folder-3d[data-theme="mint"] .folder-foot { color: #225c4c; }
-.folder-3d[data-theme="mint"] .folder-open-pill { border-color: rgba(47, 118, 98, 0.24); }
-.folder-3d[data-theme="mint"] .paper-tag { color: var(--mint); background: var(--mint-soft); }
 
-/* Monarch Ochre Folder */
-.folder-3d[data-theme="apricot"] .folder-back {
-  background: #f0dec1;
-  border-color: rgba(184, 120, 46, 0.24);
-}
+/* Monarch Ochre Accent Theme (Clean white paper + warm amber hairline) */
+.folder-3d[data-theme="apricot"] .folder-back,
 .folder-3d[data-theme="apricot"] .folder-tab {
-  color: #8f5b1e;
-  border-color: rgba(184, 120, 46, 0.2);
+  background: #f5f1ea;
 }
-.folder-3d[data-theme="apricot"] .folder-front {
-  background: linear-gradient(160deg, #fcf9f3 0%, #f6ead6 100%);
-  border-color: rgba(184, 120, 46, 0.25);
+.folder-3d[data-theme="apricot"] .folder-tab,
+.folder-3d[data-theme="apricot"] .folder-kpi-num,
+.folder-3d[data-theme="apricot"] .paper-tag {
+  color: var(--apricot);
 }
 .folder-3d[data-theme="apricot"] .folder-badge,
-.folder-3d[data-theme="apricot"] .folder-foot { color: #8f5b1e; }
-.folder-3d[data-theme="apricot"] .folder-open-pill { border-color: rgba(184, 120, 46, 0.25); }
-.folder-3d[data-theme="apricot"] .paper-tag { color: var(--apricot); background: var(--apricot-soft); }
+.folder-3d[data-theme="apricot"] .paper-tag {
+  background: var(--apricot-soft);
+  color: var(--apricot);
+}
+.folder-3d[data-theme="apricot"] .folder-front {
+  border-top-color: var(--apricot);
+}
 
+/* Refined 3D Hover & Focus Open Animation */
 .folder-3d:hover .folder-front,
 .folder-3d:focus-visible .folder-front,
 .folder-3d.is-open .folder-front {
-  transform: rotateX(-34deg);
-  box-shadow: 0 20px 32px rgba(31, 41, 51, 0.13);
+  transform: rotateX(-24deg);
+  box-shadow: 0 22px 38px rgba(24, 34, 48, 0.11);
 }
 
 .folder-3d:hover .paper-back,
 .folder-3d:focus-visible .paper-back,
 .folder-3d.is-open .paper-back {
-  transform: translateY(-54px) rotate(-4deg) scale(0.98);
+  transform: translateY(-28px) rotate(-1.5deg) scale(0.975);
 }
 
 .folder-3d:hover .paper-front,
 .folder-3d:focus-visible .paper-front,
 .folder-3d.is-open .paper-front {
-  transform: translateY(-34px) rotate(2.5deg) scale(1);
+  transform: translateY(-64px) rotate(0.6deg) scale(1);
+  box-shadow: 0 14px 28px rgba(24, 34, 48, 0.1);
+}
+
+.folder-3d:hover .paper-peek-content,
+.folder-3d:focus-visible .paper-peek-content,
+.folder-3d.is-open .paper-peek-content {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .folder-3d:hover .folder-back,
 .folder-3d:focus-visible .folder-back {
   transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(24, 34, 48, 0.08);
 }
 
 /* ===== Featured AI Project Cards ===== */
@@ -2396,9 +2436,7 @@ button {
   }
 
   .folder-3d {
-    max-width: 420px;
     width: 100%;
-    margin: 0 auto;
   }
 
   .modal-flow {
@@ -2428,7 +2466,6 @@ button {
     padding: 56px 0;
   }
 
-  .folder-shelf-wrap,
   .project-card,
   .intern-header-card,
   .field-card,
