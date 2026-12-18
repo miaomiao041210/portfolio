@@ -384,9 +384,51 @@
       .join("");
   }
 
-  /* ===== 4. Render Internship ===== */
+  /* ===== 4. Render Internship (AI Weekly Report Tool + 2 Business Cards) ===== */
   function renderInternship() {
     const intern = DATA.internship;
+    const aiProj = intern.aiProject;
+    const aiProjectHtml = aiProj
+      ? `
+      <article
+        class="project-card reverse intern-featured-project"
+        id="project-${esc(aiProj.id)}"
+        data-theme="${esc(aiProj.theme)}"
+      >
+        <div class="project-visual" id="visual-${esc(aiProj.id)}">
+          ${buildWeeklyReportVisual()}
+        </div>
+
+        <div class="project-copy">
+          <span class="field-badge" style="background: var(--mint-soft); color: var(--mint);">
+            ${esc(aiProj.folderCategory)}
+          </span>
+          <div class="project-meta" style="margin-top: 4px;">${esc(aiProj.role)} · ${esc(aiProj.period)}</div>
+          <h3 class="project-title">${esc(aiProj.title)}</h3>
+          <p class="project-oneliner">${esc(aiProj.oneLiner)}</p>
+
+          <ul class="project-highlights">
+            ${aiProj.highlights
+              .map(
+                (h) =>
+                  `<li><strong>${esc(h.label)}：</strong><span>${esc(h.value)}</span></li>`
+              )
+              .join("")}
+          </ul>
+
+          <div class="project-actions">
+            <a class="btn btn-primary btn-pill" href="${esc(aiProj.demoUrl)}" target="_blank" rel="noopener noreferrer">
+              打开产品网页 ↗
+            </a>
+            <button type="button" class="btn btn-secondary btn-pill" data-open-case="${esc(aiProj.id)}">
+              展开完整产品复盘
+            </button>
+          </div>
+        </div>
+      </article>
+    `
+      : "";
+
     $("#internshipContainer").innerHTML = `
       <div class="intern-header-card">
         <div>
@@ -396,6 +438,8 @@
         </div>
         <span class="intern-period">${esc(intern.period)}</span>
       </div>
+
+      ${aiProjectHtml}
 
       <div class="intern-grid">
         ${intern.blocks
@@ -646,8 +690,17 @@
   }
 
   /* ===== 7. Case Study Modal ===== */
+  function getAllCaseStudies() {
+    const list = [...DATA.projects];
+    if (DATA.internship && DATA.internship.aiProject) {
+      list.splice(1, 0, DATA.internship.aiProject);
+    }
+    return list;
+  }
+
   function openCaseModal(projectId) {
-    const proj = DATA.projects.find((p) => p.id === projectId);
+    const allCases = getAllCaseStudies();
+    const proj = allCases.find((p) => p.id === projectId);
     if (!proj) return;
 
     const labels = proj.caseStudyLabels || {
@@ -655,7 +708,8 @@
       block5: "05 上线交付、隐私与用户信任"
     };
 
-    $("#modalEyebrow").textContent = `FILE ${proj.index} · ${proj.folderCategory}`;
+    const modalIdx = String(allCases.indexOf(proj) + 1).padStart(2, "0");
+    $("#modalEyebrow").textContent = `FILE ${modalIdx} · ${proj.folderCategory}`;
     $("#modalTitle").textContent = proj.title;
     $("#modalMeta").textContent = `${proj.role} · ${proj.period} · 核心指标：${proj.heroMetric}（${proj.heroMetricLabel}）`;
 
@@ -695,15 +749,15 @@
       </div>
     `;
 
-    $("#modalSwitchBtns").innerHTML = DATA.projects
+    $("#modalSwitchBtns").innerHTML = allCases
       .map(
-        (p) => `
+        (p, idx) => `
         <button
           type="button"
           class="demo-tab ${p.id === proj.id ? "active" : ""}"
           data-open-case="${esc(p.id)}"
         >
-          ${esc(p.index)} ${esc(p.shortName)}
+          0${idx + 1} ${esc(p.shortName)}
         </button>
       `
       )

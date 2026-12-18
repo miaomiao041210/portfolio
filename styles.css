@@ -589,8 +589,9 @@ button {
 
 .folder-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(2, minmax(0, 440px));
+  justify-content: center;
+  gap: 36px;
   padding-top: 22px;
 }
 
@@ -1361,6 +1362,10 @@ button {
   font-size: 0.95rem;
   color: var(--ink-2);
   max-width: 780px;
+}
+
+.intern-featured-project {
+  margin-bottom: 22px;
 }
 
 .intern-grid {
