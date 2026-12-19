@@ -1496,6 +1496,10 @@ button {
   border-bottom: 1px solid var(--border);
 }
 
+.project-detail-section .section-title {
+  margin-bottom: 0;
+}
+
 /* ===== Section 01: Internship ===== */
 .intern-header-card {
   background: var(--surface-strong);
