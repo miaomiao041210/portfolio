@@ -24,8 +24,8 @@
 
       <ul class="nav-links" id="navLinks">
         <li><a class="nav-link active" href="#about">关于我</a></li>
-        <li><a class="nav-link" href="#projects">AI 项目</a></li>
         <li><a class="nav-link" href="#internship">实习经历</a></li>
+        <li><a class="nav-link" href="#projects">AI 项目</a></li>
         <li><a class="nav-link" href="#education">教育背景</a></li>
         <li><a class="nav-link" href="#skills">技能档案</a></li>
         <li><a class="nav-link" href="#contact">联系我</a></li>
@@ -107,46 +107,18 @@
         </div>
 
         <div style="text-align: center;">
-          <a class="scroll-cue" href="#projects">
-            <span>继续下滑，翻开我的档案 ↓</span>
+          <a class="scroll-cue" href="#internship">
+            <span>继续下滑，查看经历与档案 ↓</span>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- Section 01: AI Projects with 3D Interactive Folders + Interactive Product Demos -->
-    <section class="section alt-bg" id="projects">
-      <div class="container">
-        <div class="section-head reveal">
-          <div class="section-eyebrow">01 / AI PRODUCT PRACTICE</div>
-          <h2 class="section-title">把 AI 想法做成可信落地的产品</h2>
-          <p class="section-desc">
-            从真实业务痛点出发，定义人机协作边界、构建可复现评测护栏，推动产品真正上线并被团队采用。
-          </p>
-        </div>
-
-        <!-- Minimalist Museum Folio Index -->
-        <div class="folder-shelf-wrap reveal">
-          <div class="folder-shelf-bar">
-            <div class="folder-shelf-hint">
-              <strong>项目档案索引</strong>
-              <span>悬停轻启档案夹预览要点，点击直达产品网页或复盘</span>
-            </div>
-            <span class="folder-shelf-tip">HOVER TO PEEK · CLICK TO OPEN</span>
-          </div>
-          <div class="folder-grid" id="folderGrid"></div>
-        </div>
-
-        <!-- Detailed Project Cards with Live Interactive Mini-Demos -->
-        <div class="project-list" id="projectList"></div>
-      </div>
-    </section>
-
-    <!-- Section 02: Internship -->
+    <!-- Section 01: Internship -->
     <section class="section" id="internship">
       <div class="container">
         <div class="section-head reveal">
-          <div class="section-eyebrow">02 / THE PRACTITIONER</div>
+          <div class="section-eyebrow">01 / INTERNSHIP</div>
           <h2 class="section-title">在真实业务现场拿结果</h2>
           <p class="section-desc">
             理解商业与渠道一线的真实摩擦，才能做出真正解决问题的 AI 工具与标准化流程。
@@ -157,11 +129,57 @@
       </div>
     </section>
 
-    <!-- Section 03: Education & Honors -->
+    <!-- Section 02: Project Archive Index -->
+    <section class="section archive-section" id="projects">
+      <div class="container">
+        <div class="archive-stage reveal">
+          <div class="archive-heading">
+            <div>
+              <div class="section-eyebrow archive-eyebrow">02 / PROJECT ARCHIVE</div>
+              <h2 class="archive-title">项目档案索引</h2>
+              <p class="archive-desc">
+                两册项目档案，先看一页结论与入口；完整过程、关键判断和验证数据放在下方详细复盘。
+              </p>
+            </div>
+            <div class="archive-meta" aria-label="档案概览">
+              <span><strong>02</strong> 册项目档案</span>
+              <span><strong>2023—2026</strong> 项目跨度</span>
+            </div>
+          </div>
+
+          <div class="folder-shelf">
+            <div class="folder-grid" id="folderGrid"></div>
+            <div class="archive-shelf-rail" aria-hidden="true"></div>
+          </div>
+
+          <div class="archive-next">
+            <span>目录只放结论与入口，过程拆解单独往下看</span>
+            <a href="#project-details">进入项目详细复盘 <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Project Deep Dives -->
+    <section class="section project-detail-section" id="project-details">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-eyebrow">03 / PROJECT DEEP DIVES</div>
+          <h2 class="section-title">项目详细复盘</h2>
+          <p class="section-desc">
+            把每个项目的真实问题、关键决策、AI 边界与可验证结果逐项拆开。
+          </p>
+        </div>
+
+        <div class="project-list" id="projectList"></div>
+      </div>
+    </section>
+
+    <!-- Section 04: Education & Honors -->
     <section class="section alt-bg" id="education">
       <div class="container">
         <div class="section-head reveal">
-          <div class="section-eyebrow">03 / LEARNING PATH</div>
+          <div class="section-eyebrow">04 / LEARNING PATH</div>
           <h2 class="section-title">我的学习坐标</h2>
           <p class="section-desc">
             经管商业底色 + 统计学与编程方法论，兼顾专业成绩、国家级竞赛与组织落地经验。
@@ -176,11 +194,11 @@
       </div>
     </section>
 
-    <!-- Section 04: A Closer Look Butterfly Specimen Inspector -->
+    <!-- Section 05: A Closer Look Butterfly Specimen Inspector -->
     <section class="section" id="skills">
       <div class="container">
         <div class="section-head reveal">
-          <div class="section-eyebrow">04 / SKILLS &amp; PROFILE</div>
+          <div class="section-eyebrow">05 / SKILLS &amp; PROFILE</div>
           <h2 class="section-title">技能与个人档案</h2>
           <p class="section-desc">
             A Living Collection — 六枚能力标本，点击任意蝴蝶即可在右侧展开详情。
@@ -194,11 +212,11 @@
       </div>
     </section>
 
-    <!-- Section 05: Contact -->
+    <!-- Section 06: Contact -->
     <section class="section alt-bg" id="contact">
       <div class="container">
         <div class="contact-card reveal">
-          <div class="section-eyebrow">05 / GET IN TOUCH</div>
+          <div class="section-eyebrow">06 / GET IN TOUCH</div>
           <h2 class="section-title" style="margin-bottom: 12px;">期待和你聊聊 AI 产品</h2>
           <p class="section-desc" style="max-width: 560px; margin: 0 auto;">
             目前正在寻找 <strong>产品实习生</strong> 机会，已在上海（无课业冲突），可稳定实习 6 个月（5 天/周）。如果你对「职诊室」或「多源 Excel 周报自动化工具」的评测与兜底细节感兴趣，欢迎随时来信。

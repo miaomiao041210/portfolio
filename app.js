@@ -77,25 +77,28 @@
     $("#contactMailtoBtn").href = `mailto:${encodeURIComponent(p.email)}`;
   }
 
-  /* ===== 2. Render Minimalist Museum 3D Folios ===== */
+  /* ===== 2. Render Archival 3D Folios ===== */
   function renderFolders() {
     const grid = $("#folderGrid");
     grid.innerHTML = DATA.projects
       .map((proj) => {
         const [slip1] = proj.previewSlips;
         const innerHtml = `
+          <div class="folder-edge" aria-hidden="true"></div>
+
           <div class="folder-back">
-            <div class="folder-tab">FILE ${esc(proj.index)}</div>
+            <div class="folder-tab">
+              <span class="folder-tab-index">FILE ${esc(proj.index)}</span>
+              <span class="folder-tab-mark">ARCHIVE</span>
+            </div>
           </div>
 
-          <div class="folder-papers" aria-hidden="true">
-            <div class="folder-paper paper-back"></div>
-            <div class="folder-paper paper-front">
-              <div class="paper-peek-content">
-                <span class="paper-tag">${esc(slip1.tag)}</span>
-                <div class="paper-title">${esc(slip1.title)}</div>
-                <div class="paper-sub">${esc(slip1.sub)}</div>
-              </div>
+          <div class="folder-sheets" aria-hidden="true">
+            <div class="folder-sheet sheet-back"></div>
+            <div class="folder-sheet sheet-front">
+              <span class="paper-tag">${esc(slip1.tag)}</span>
+              <div class="paper-title">${esc(slip1.title)}</div>
+              <div class="paper-sub">${esc(slip1.sub)}</div>
             </div>
           </div>
 
@@ -878,7 +881,16 @@
       revealEls.forEach((el) => el.classList.add("is-visible"));
     }
 
-    const sections = ["about", "projects", "internship", "education", "skills", "contact"]
+    const sectionNavMap = {
+      about: "#about",
+      internship: "#internship",
+      projects: "#projects",
+      "project-details": "#projects",
+      education: "#education",
+      skills: "#skills",
+      contact: "#contact"
+    };
+    const sections = Object.keys(sectionNavMap)
       .map((id) => document.getElementById(id))
       .filter(Boolean);
     const navLinks = $$(".nav-link");
@@ -888,9 +900,9 @@
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              const id = entry.target.id;
+              const navTarget = sectionNavMap[entry.target.id];
               navLinks.forEach((a) => {
-                a.classList.toggle("active", a.getAttribute("href") === `#${id}`);
+                a.classList.toggle("active", a.getAttribute("href") === navTarget);
               });
             }
           });
