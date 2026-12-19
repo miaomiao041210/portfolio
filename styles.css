@@ -574,7 +574,15 @@ button {
 }
 
 .archive-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 36px;
   margin-bottom: 42px;
+}
+
+.archive-heading > div:first-child {
+  max-width: 720px;
 }
 
 .archive-eyebrow {
@@ -588,12 +596,34 @@ button {
 }
 
 .archive-title {
-  margin: 0;
+  margin: 0 0 10px;
   font-size: clamp(1.9rem, 3.3vw, 2.75rem);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.025em;
   color: #ffffff;
+}
+
+.archive-desc {
+  min-height: 1.6732rem;
+  margin: 0;
+  max-width: 650px;
+  font-size: 0.94rem;
+  line-height: 1.78;
+  color: rgba(237, 244, 251, 0.72);
+}
+
+.archive-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  min-height: calc(1.418rem + 4px);
+  padding-bottom: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.05em;
+  color: rgba(237, 244, 251, 0.62);
 }
 
 .folder-shelf {
@@ -981,12 +1011,17 @@ button {
 .archive-next {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
+  gap: 24px;
   margin-top: 34px;
   padding-top: 18px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   color: rgba(237, 244, 251, 0.6);
   font-size: 0.82rem;
+}
+
+.archive-next > span {
+  min-height: 1.353rem;
 }
 
 .archive-next a {
@@ -1001,6 +1036,12 @@ button {
 
 .archive-next a:hover {
   color: #ffffff;
+}
+
+@media (max-width: 660px) {
+  .archive-desc {
+    min-height: 3.3464rem;
+  }
 }
 
 /* ===== Section 03: Project Deep Dives ===== */
@@ -1494,10 +1535,6 @@ button {
 
 .project-detail-section {
   border-bottom: 1px solid var(--border);
-}
-
-.project-detail-section .section-title {
-  margin-bottom: 0;
 }
 
 /* ===== Section 01: Internship ===== */
@@ -2594,6 +2631,17 @@ button {
     width: 100%;
   }
 
+  .archive-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .archive-meta {
+    min-height: 1.418rem;
+    padding-bottom: 0;
+  }
+
   .folder-shelf {
     padding: 0 14px;
   }
@@ -2677,7 +2725,9 @@ button {
   }
 
   .archive-next {
-    justify-content: flex-start;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
   }
 
   .project-actions {
