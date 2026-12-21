@@ -14,7 +14,7 @@ window.PORTFOLIO_DATA = {
     tags: ["AI 产品设计", "Vibe Coding", "评测与兜底", "渠道运营", "用户洞察"],
     availability: "一周内到岗（无课业冲突）· 可实习 6 个月，5 天/周",
     email: "18873157358@163.com",
-    resumePdf: "./assets/resume.pdf?v=20261218",
+    resumePdf: "./assets/resume.pdf?v=20261221",
     resumeDownloadName: "山东大学-任锦雯-产品实习生.pdf",
     portraitSrc: "./assets/portrait.png",
     nowCard: {
