@@ -41,6 +41,9 @@ window.PORTFOLIO_DATA = {
       heroMetricLabel: "严重误判压降",
       secondaryMetric: "300 条盲测",
       secondaryMetricLabel: "定位弱证据 P0 短板",
+      indexMetric: "44 例 → 1 例",
+      indexMetricNote: "严重误判压降 · 300 条盲测",
+      indexActionLabel: "打开网页",
       folderActionLabel: "打开网页",
       folderActionUrl: "https://zhizhenshi.dpdns.org:8443/",
       previewSlips: [
@@ -110,6 +113,9 @@ window.PORTFOLIO_DATA = {
       heroMetricLabel: "有效问卷 + 深度访谈",
       secondaryMetric: "国三",
       secondaryMetricLabel: "正大杯市场调查大赛",
+      indexMetric: "946 份样本",
+      indexMetricNote: "4 类画像聚类 · 正大杯国三",
+      indexActionLabel: "复盘卡片",
       folderActionLabel: "打开档案",
       folderActionUrl: "",
       previewSlips: [

@@ -77,75 +77,74 @@
     $("#contactMailtoBtn").href = `mailto:${encodeURIComponent(p.email)}`;
   }
 
-  /* ===== 2. Render Archival 3D Folios ===== */
+  /* ===== 2. Render Gallery Quick Index Strip ===== */
   function renderFolders() {
     const grid = $("#folderGrid");
+    if (!grid) return;
     grid.innerHTML = DATA.projects
       .map((proj) => {
-        const [slip1] = proj.previewSlips;
-        const innerHtml = `
-          <div class="folder-edge" aria-hidden="true"></div>
+        const metricVal = proj.indexMetric || proj.heroMetric;
+        const metricNote = proj.indexMetricNote || proj.heroMetricLabel;
+        const actionLabel = proj.indexActionLabel || proj.folderActionLabel || "查看详情";
 
-          <div class="folder-back">
-            <div class="folder-tab">
-              <span class="folder-tab-index">FILE ${esc(proj.index)}</span>
-              <span class="folder-tab-mark">ARCHIVE</span>
-            </div>
-          </div>
-
-          <div class="folder-sheets" aria-hidden="true">
-            <div class="folder-sheet sheet-back"></div>
-            <div class="folder-sheet sheet-front">
-              <span class="paper-tag">${esc(slip1.tag)}</span>
-              <div class="paper-title">${esc(slip1.title)}</div>
-              <div class="paper-sub">${esc(slip1.sub)}</div>
-            </div>
-          </div>
-
-          <div class="folder-front">
-            <div class="folder-front-top">
-              <span class="folder-badge">${esc(proj.folderCategory)}</span>
-              <span class="folder-period">${esc(proj.period)}</span>
-            </div>
-            <div class="folder-main">
-              <h3 class="folder-title">${esc(proj.title)}</h3>
-              <div class="folder-kpi-line">
-                <span class="folder-kpi-num">${esc(proj.heroMetric)}</span>
-                <span class="folder-kpi-lbl">${esc(proj.heroMetricLabel)}</span>
-              </div>
-            </div>
-            <div class="folder-foot">
-              <span class="folder-foot-role">${esc(proj.role)}</span>
-              <span class="folder-open-pill">${esc(proj.folderActionLabel)} <span aria-hidden="true">↗</span></span>
-            </div>
-          </div>
-        `;
-
-        if (proj.folderActionUrl) {
-          return `
+        const primaryActionHtml = proj.folderActionUrl
+          ? `
             <a
-              class="folder-3d"
-              data-theme="${esc(proj.theme)}"
+              class="idx-btn idx-btn-primary"
               href="${esc(proj.folderActionUrl)}"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="打开 ${esc(proj.title)} 产品网页"
             >
-              ${innerHtml}
+              <span>${esc(actionLabel)}</span>
+              <span aria-hidden="true">↗</span>
             </a>
+          `
+          : `
+            <button
+              type="button"
+              class="idx-btn idx-btn-primary"
+              data-open-case="${esc(proj.id)}"
+              aria-label="打开 ${esc(proj.title)} 复盘卡片"
+            >
+              <span>${esc(actionLabel)}</span>
+              <span aria-hidden="true">↗</span>
+            </button>
           `;
-        }
 
         return `
-          <button
-            type="button"
-            class="folder-3d"
-            data-theme="${esc(proj.theme)}"
-            data-open-case="${esc(proj.id)}"
-            aria-label="打开 ${esc(proj.title)} 产品复盘档案"
-          >
-            ${innerHtml}
-          </button>
+          <article class="gallery-index-card" data-theme="${esc(proj.theme)}">
+            <div class="idx-top">
+              <span class="idx-file-pill">FILE ${esc(proj.index)} · ${esc(proj.folderCategory)}</span>
+              <span class="idx-period">${esc(proj.period)}</span>
+            </div>
+
+            <div class="idx-title-row">
+              <h3 class="idx-title">
+                <a class="idx-title-link" href="#project-${esc(proj.id)}" data-locate-project="project-${esc(proj.id)}">
+                  ${esc(proj.title)}
+                </a>
+              </h3>
+            </div>
+
+            <div class="idx-bottom">
+              <div class="idx-kpi">
+                <span class="idx-kpi-num">${esc(metricVal)}</span>
+                <span class="idx-kpi-lbl">${esc(metricNote)}</span>
+              </div>
+              <div class="idx-actions">
+                ${primaryActionHtml}
+                <a
+                  class="idx-btn idx-btn-ghost"
+                  href="#project-${esc(proj.id)}"
+                  data-locate-project="project-${esc(proj.id)}"
+                >
+                  <span>定位复盘</span>
+                  <span aria-hidden="true">↓</span>
+                </a>
+              </div>
+            </div>
+          </article>
         `;
       })
       .join("");
@@ -809,6 +808,17 @@
   /* ===== 8. Events & Scroll Tracking ===== */
   function bindEvents() {
     document.addEventListener("click", (e) => {
+      const locateLink = e.target.closest("[data-locate-project]");
+      if (locateLink) {
+        const targetEl = document.getElementById(locateLink.dataset.locateProject);
+        if (targetEl) {
+          targetEl.classList.remove("is-highlighted");
+          void targetEl.offsetWidth;
+          targetEl.classList.add("is-highlighted");
+          setTimeout(() => targetEl.classList.remove("is-highlighted"), 1300);
+        }
+      }
+
       const caseBtn = e.target.closest("[data-open-case]");
       if (caseBtn) {
         openCaseModal(caseBtn.dataset.openCase);
@@ -885,7 +895,6 @@
       about: "#about",
       internship: "#internship",
       projects: "#projects",
-      "project-details": "#projects",
       education: "#education",
       skills: "#skills",
       contact: "#contact"
