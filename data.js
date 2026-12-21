@@ -8,11 +8,11 @@ window.PORTFOLIO_DATA = {
     name: "任锦雯",
     englishTitle: "Product Intern",
     chineseTitle: "产品实习生",
-    badgeText: "HELLO / 你好 · 已在上海（无课业冲突）· 寻找产品实习",
+    badgeText: "HELLO / 你好 · 一周内到岗（无课业冲突）· 寻找产品实习",
     summary:
       "山东大学国际商务硕士在读，兼具 B 端渠道运营实战与 0-1 AI 产品独立落地经验。独立负责两款 AI 产品从竞品分析、MVP 定义、Vibe Coding 搭建到评测选型与兜底迭代，擅长划清 AI 与规则边界，让结论可回查、数字有护栏。",
     tags: ["AI 产品设计", "Vibe Coding", "评测与兜底", "渠道运营", "用户洞察"],
-    availability: "已在上海（无课业冲突）· 可实习 6 个月，5 天/周",
+    availability: "一周内到岗（无课业冲突）· 可实习 6 个月，5 天/周",
     email: "18873157358@163.com",
     resumePdf: "./assets/resume.pdf?v=20261218",
     resumeDownloadName: "山东大学-任锦雯-产品实习生.pdf",
@@ -20,7 +20,7 @@ window.PORTFOLIO_DATA = {
     nowCard: {
       eyebrow: "NOW",
       title: "AI × 可信产品落地",
-      desc: "已在上海（无课业冲突）"
+      desc: "一周内到岗（无课业冲突）"
     }
   },
 
@@ -341,11 +341,11 @@ window.PORTFOLIO_DATA = {
       category: "READY TO JOIN",
       tone: "mint",
       title: "求职与到岗信息",
-      subtitle: "已在上海（无课业冲突）· 6 个月 5 天/周",
+      subtitle: "一周内到岗（无课业冲突）· 6 个月 5 天/周",
       badge: "随时沟通",
       points: [
         "目标岗位：产品实习生",
-        "到岗状态：已在上海（无课业冲突），可稳定实习 6 个月、5 天/周",
+        "到岗状态：一周内到岗（无课业冲突），可稳定实习 6 个月、5 天/周",
         "联系邮箱：18873157358@163.com"
       ]
     }
